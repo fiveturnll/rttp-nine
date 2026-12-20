@@ -1,0 +1,29 @@
+0 1 1
+1 1 42
+2 5 861
+3 16 11340
+4 71 106680
+5 282 754824
+6 1191 4123448
+7 4231 17584104
+8 13053 58541070
+9 31936 150680180
+Prefix graphs, projected inputs, labeled inputs, rectangles 46586 187574975000 850296991530000 217695250
+Prefix graphs, projected inputs, labeled inputs, rectangles 8787 37166784000 158213275280000 70371571
+Eight-team stage, minima, unretained minima, visitor pairs, tests, sets, witnesses, nodes, stored vectors
+79402 10555 3453837 148358 1311855 26958391 1741064082 106748
+One prefix passes seven and each of the three nine-team tests.
+Blocked first choices 27
+With the same trips and a changed prefix, all 90 games pass. Unit metric cost 120 equals ILB.
+One prefix passes seven and each of the three nine-team tests.
+Blocked first choices 26
+No extension even after relaxing all lower bounds. States 102
+With the same trips and a changed prefix, all 90 games pass. Unit metric cost 120 equals ILB.
+Prefix graphs, projected inputs, labeled inputs, rectangles 2761 11457163000 55293261660000 8142393
+Nine-team graphs, tested vectors, W pairs by graph, calls, witnesses attempted, accepted vectors
+46586 106743 3453837 1539271 4334618075 103003
+Nine-team graphs, tested vectors, W pairs by graph, calls, witnesses attempted, accepted vectors
+2754 19954 231846 31437 377999905 19896
+Done. check
+Agreed on all retained vectors for 60 graphs with bulk
+Agreed on all retained vectors for 122 graphs with pairs

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.aux
+*.out
+*.synctex.gz
+/reproduction/order.json
+/reproduction/attempt.json

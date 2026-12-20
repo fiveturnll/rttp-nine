@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=23mm,right=23mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{RGB}{18,51,82}
+\definecolor{jade}{RGB}{0,100,96}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.06}
+\raggedbottom
+\newcommand{\hd}[1]{\par{\Large\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\subh}[1]{\par\smallskip{\bfseries\color{jade}#1}\par}
+\newcommand{\topline}[1]{\clearpage{\scriptsize\bfseries\color{jade}TEN TEAMS\quad / \quad #1\hfill 20 DECEMBER 2026}\par\vspace{7pt}}
+\newcommand{\ILB}{\mathrm{ILB}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cmark}{\hfill$\square$}
+
+\pdfinfo{/Title (Nine legal team histories at capacity three)}
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\topline{MAIN RESULTS}
+\hd{Nine legal team histories at capacity three}
+{\large Prescribed trips on ten teams and two obstructions to extension}
+
+\subh{Setting}
+A team visits the other nine teams, once each, in prescribed trips. A row of type $A$ consists of three triples. A row of type $B$ has sizes $3,2,2,2$. With a symmetric metric these are the only possibilities after merging any two optimal trips of combined size at most three. Concatenation cannot raise cost, and a remaining singleton would force the other eight stops to be partitioned into triples.
+
+For every team delete byes before checking runs and adjacent opponents, as in the relaxed tournament specification of Bao and Trick.\footnote{\texttt{https://mat.tepper.cmu.edu/TOURN/relaxed/}} Each trip occupies consecutive games. A \emph{marker} is the entire away row of one team, concatenated as a single event. It gives one home game to each other team. We require the game histories of the unmarked teams to satisfy both run bounds of three and the prohibition on adjacent meetings.
+
+\subh{Theorems 1 and 2 \quad (computer-assisted)}
+Fix a team $x$ of either type and assume that every other team has type $A$. There are three teams $H=\{x,y,z\}$ and one reserved trip $T_u$ for every $u\in U=V\setminus H$. First execute the other fourteen trips of $U$ in a common order. Each member of $H$ hosts at most three games in this prefix. The following guarantees are separate existence statements.
+\begin{enumerate}
+\item One may play the seven reserved trips, the three individual trips of one of $y,z$, and two markers for the other two members of $H$, in a common order giving eight legal histories of eighteen games each.
+\item One may play the seven reserved trips, the three individual trips of each of $y,z$, and just one marker for $x$. All other nine histories are legal. If all ten rows have type $A$, the same prefix, $H$ and reserved trips work for each choice of the marker in $H$, with possibly different suffixes.
+\end{enumerate}
+
+\subh{Routes and scope}
+Allow reversal of a prescribed route. The two endpoints differ. If a conflict with a neighboring home opponent occurs at one end, reversal removes it. The opponent on the other side, if present, differs from that home opponent. All home opponents of a team are distinct. Reversal preserves the cost of the trip and leaves every other team's chronological list of opponents unchanged.
+
+A marker can be expanded into its nine games for this projection. It then violates its own away bound. Neither result alone establishes a legal ten-team tournament attaining the independent lower bound. Both apply without assumptions about how the prescribed rows were optimized.
+
+\topline{SELECTING THE SEVEN TRIPS}
+\hd{A stronger selection lemma}
+Write $j_v=|\{u\in U:v\in T_u\}|$. Draw $u\to v$ if $v\in U\cap T_u$. All selected trips must meet $H$. The following additional properties can be imposed simultaneously.
+\begin{align*}
+ j_a&\ge4\quad(a\in H),&
+ j_v&\le3\quad(v\in U),&
+ |\{v\in U:j_v=3\}|&\le1.\\[-2pt]
+\end{align*}
+Every nonempty subset of $U$ contains a vertex with at most one outgoing arc within that subset. Equivalently, repeated deletion of vertices with current outdegree at most one removes the entire graph. The arc count is
+$s=21-\sum_{a\in H}j_a\le9$. Thus a minimal obstruction to deletion has size three or four. In fact every vertex of a surviving subset would have two outgoing arcs within it, requiring at least twice its size in arcs.
+
+\subh{Proof, part I. Repeated common triples}
+Fix $H$. Project the seven rows to $H$, discarding empty parts. Write $t$ for the number with one part, $d_i$ for those split as singleton $i$ and the other pair, and $r$ for those split into three singletons. We first handle all cases with $t\ge3$, and $t=2$ with $\sum_i d_i\ge1$.
+
+
+Enumerate the choices of one nonempty projected part per row hitting each member of $H$ at least four times. In a projected part $K$ leave $3-|K|$ slots for unspecified labels of $U$. Each label may occur in at most one part in each row, never its own row. Empty projected parts can be ignored. This relaxes the possible completions.
+
+The search asks whether some completion defeats every choice. At a partial assignment, take the first choice that still passes all tests on the arcs already assigned. To invalidate it an adversary must do at least one of the following.
+\begin{itemize}
+\item Supply four distinct visitors to one vertex.
+\item Supply three visitors each to two distinct vertices.
+\item Put both outgoing arcs of each member of some three- or four-element set inside that set. Such rows select singleton projected parts.
+\end{itemize}
+Branch on every way of supplying the missing incidences of one of these witnesses, respecting remaining slot capacities, fixed incidences and the exclusion of loops. Every branch adds an incidence. A defeating completion must follow at least one branch. A node with every choice defeated would refute this argument. The recursion in \texttt{newlocal.py} finds no such node for any of the 40 count vectors, with $d_i$ sorted. This proves part I.
+
+\subh{Choosing a pair}
+Fix $x$ and let $y$ maximize the number $D$ of rows grouping $x,y$. The sum of these counts over the nine choices of $y$ is 18, so $2\le D\le8$. Name the grouping rows $P$, and the other $8-D$ rows $N$, excluding $x,y$. Each $i\in P$ has a triple $\{x,y,f(i)\}$ with $f(i)\ne i$. A label $z$ occurring twice as $f(i)$ gives $t=2$ for $H=\{x,y,z\}$. If $D-2-\mathbf1_{z\in P}>0$, an additional pair row exists. Part I applies, as it also does for every multiplicity above two.
+
+\topline{COMPLETING THE SELECTION PROOF}
+\hd{Finite verification for a designated team}
+\subh{Part II. The cases $2\le D\le5$}
+Relabel $x,y$ as $9,8$ and $P$ as the first $D$ of $0,\ldots,7$. In the distinct case the set of helper labels $f(P)$ is determined up to relabeling by $|P\cap f(P)|$. With one repeated helper, the preceding argument leaves only $D=2$ with a repeated label in $N$, or $D=3$ with a repeated label in $P$ and the other label in either group.
+
+Each $N$ row has $210=\binom72\binom52$ possibilities, obtained by choosing two partners of $x$ and then two partners of $y$. The remaining triple is forced. Enumerate these rows modulo permutations preserving $P$ and the helper multiplicities. Reject a lexicographically larger partial tuple only if the permuted initial segment through its first difference is already known. Reject any partial tuple that already pairs another label with $x$ more than $D$ times.
+
+For $H=\{x,y,z\}$, first use the common pair trip in every remaining $P$ row. For an upper bound on loads in $U$, retain even the helper of the omitted row if $z\in P$. This does not overstate hits to $z$ because $f(z)\ne z$. Try all eligible trips of $N\setminus\{z\}$. Row 7, when present, is handled in parallel by bit sets. A permitted last trip must supply all still deficient labels of $H$, avoid vertices already at three and leave at most one at three. The deletion test conservatively leaves row 7 undeleted and accepts only if fewer than three vertices can remain. This test can defer cases but cannot certify a false success.
+
+For each deferred tuple, enumerate all assignments of the helpers to $P$ avoiding loops. Branch on the ten possible splits of the complementary six labels in each such row as needed. Test every possible row of $y$ respecting maximality of $D$. One may now use any two companions of $x$ as the rest of $H$. An unresolved $P$ row can witness success only by its known triple, or by being omitted. At full depth any uncovered tuple stops verification.
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+$D$&Deferred tuples&Helper assignments&Deepest split level&Uncovered\\\midrule
+2&9,533&12,477&0&0\\
+3&11,460&20,284&2&0\\
+4&3,202&33,643&2&0\\
+5&15,488&1,116,172&3&0\\\bottomrule
+\end{tabular}
+\end{center}
+\subh{Part III. The cases $6\le D\le8$}
+The map $f$ is injective by part I. Its components are directed cycles in $P$ and directed paths ending in $N$, including isolated sinks. The two lists of lengths classify it up to relabeling. For $D=6,7,8$ there are $19,15,7$ types. Enumerating all $N$ rows gives $837{,}900$, $3{,}150$ and $7$ inputs, respectively. Expose the remaining splits as in part II. In every case the search succeeds with $H$ containing both $x,y$, without using the row of $y$. This completes the selection lemma.\cmark
+
+\topline{LINKING THE TWO PARTS}
+\hd{Seven coordinate bounds}
+For $v\in U$ write $g_{v,0},g_{v,1},h_v$ for the numbers of home games before, between and after the two prefix trips of $v$. Impose
+\[
+0\le g_{v,0}\le3,\qquad1\le g_{v,1}\le3,\qquad0\le h_v\le 3-j_v.
+\]
+Of the $j_v+3$ remaining home games, let $p_v$ precede $T_v$. The last two home gaps have sizes $h_v+p_v$ and $j_v+3-p_v$. Thus the exact condition is
+\[
+ \max\{j_v,\mathbf1_{h_v=0}\}\le p_v\le 3-h_v.\tag{1}
+\]
+When the internal graph is nonempty the prefix verification achieves $h_v\le2$ for every $v$. Use the following sufficient conditions with $m_v\in\{1,2,3\}$.
+\[
+ h_v+m_v\le3,\qquad \max(1,j_v)\le p_v\le m_v.\tag{2}
+\]
+Increasing $m_v$ preserves every suffix witness. Decreasing it preserves every prefix witness.
+
+\subh{The empty graph}
+Here each team has six home games in the prefix. Its first traveler has none before departure, so must have three between its trips and three after them. The verifier allows only team 0 an upper bound of three on $h_0$. Hence 0 must travel first, $h_0=3$, and its suffix test is always $p_0=0$, exempting this coordinate from (2). This exception is essential.
+
+\subh{All projected prefix inputs}
+Sort outdegrees, and use the lexicographically least list of outgoing masks under permutations preserving them. With no loops, outdegree at most two, indegree at most three and at most nine arcs there are $50{,}787$ classes. The two further restrictions of the selection lemma leave $46{,}586$. A separate dynamic program on indegree vectors checks the labeled counts by arc total before these last two restrictions.
+
+For each row $u$ the two early trips partition $R_u=U\setminus(\{u\}\cup T_u)$ into two sets of size at most three. There are $7,10,10$ unordered choices for $|R_u|=4,5,6$ respectively. Visiting the omitted labels of $H$ in their original trips is harmless since each $a\in H$ receives exactly $7-j_a\le3$ visits in the prefix.
+
+Assign one bit to every tuple of seven splits. For an uncovered tuple find a prefix, verify every event and fix the positions of the travelers. Lock selected visits to their original positions. Each row may use any replacement split admitting one common orientation for all locks of that row. For each host and gap count potential visits for an upper bound and mandatory visits for a lower bound. Unlocked visits may use either position for this calculation. These bounds are conservative even if choices within a row are correlated.
+
+\topline{COVERING THE PREFIX AND EIGHT HISTORIES}
+\hd{From three markers to two}
+\subh{Initial prefix check}
+For a box of splits with $\ell_v\le h_v\le r_v$, try orders of the seven reserved trips with three markers. Write $b_v$ for the number of earlier reserved visits to $v$ and $e_v$ for the number of earlier markers. Set, in order, starting with $e_{\rm prev}=0$,
+\[
+e_v=\max\{e_{\rm prev},j_v-b_v,\mathbf1_{\ell_v=0}-b_v\}.
+\]
+Check $e_v+b_v+r_v\le3$. Induction gives the smallest permissible nondecreasing sequence. Any unused markers can be appended. Clear covered bits only upon a successful check of the prefix and the link. The bit set must end empty.
+
+\subh{Producing candidate vectors}
+Drop the indicator term in the preceding recurrence and enumerate all orders, discarding any with $b_v+e_v>3$. Put $m_v=\max(1,b_v+e_v)$ and keep coordinatewise minimal vectors. The new marker counts do not exceed the old ones. Since $r_v\le2$, rounding a zero up to one is safe. Consequently every verified prefix box fits a minimal vector. The separate rule for the empty graph applies throughout.
+
+If every minimal vector passes the next test, this suffices. Otherwise allow increased coordinates, keeping only vectors actually certified for the suffix. Recompute the entire prefix cover on that graph with the direct acceptance test $r_v+m_v\le3$ for one of the retained vectors. The original order with three markers need not survive this change. Failing to find a witness never certifies an input.
+
+\subh{Visitor sets}
+For $a\in H$ let $W_a=\{u\in U:a\in T_u\}$. Enumerate pairs $W_y,W_z$ up to interchange. Each set must have size at least four. The value
+\[
+3-d^+(u)-\mathbf1_{u\in W_y}-\mathbf1_{u\in W_z}
+\]
+must be 0 or 1 and their sum over $u$ must be at least four. These values determine $W_x$.
+
+\subh{Eight-team test}
+For $W_y$, the projection of the row of $y$ to $U$ has $70+105=175$ partitions of sizes $3+3+1$ or $3+2+2$. Its twelve suffix events are the seven reserved trips, three real trips and two markers. Track the remaining events and the current home count of $y$, initially $7-|W_y|$. Reset it on departure, requiring a positive count before each departure except the first and never exceeding three. Check (2) at the reserved departures. For a successful order, each host can be assigned to exactly those positions of $y$ that respect its bounds. Try the six bijections of groups to positions and clear all partitions admitted by one such bijection. Each pair of visitor sets needs at least one side passing all 175 cases. The prefix check above then proves Theorem 1.
+
+\topline{THE NINE-TEAM CHECK}
+\hd{Two actual rows and one marker}
+Retain the visits between $y,z$. Each row partitions the seven labels in $U$, the other real team and $x$ into triples. There are $9!/((3!)^3 3!)=280$ choices per row. The fourteen suffix events consist of the seven reserved trips, three trips each of $y,z$, and the marker of $x$. Keep the remaining events and both current home counts. Remaining events determine prior departures and prior visits to each $v\in U$. All successful orders undergo the following checks.
+
+\subh{A product of admitted partitions}
+Fix the word of travelers. For $v\in U$ let $A_v,B_v$ be the numbers of departures of $y,z$ before $T_v$, and $c_v$ the number of earlier visits from $U$ and the marker. Number each row's three positions from zero. If $y,z$ visit $v$ in positions $a,b$ respectively, then
+\[
+ p_v=c_v+\mathbf1_{a<A_v}+\mathbf1_{b<B_v}.
+\]
+Build sets of allowed positions containing the witness positions. Check the bounds for \emph{every pair} in their product. This avoids accepting two individually harmless changes that jointly violate the bounds.
+
+For gap $k$ of $y$, let $D_k$ index the reserved trips in that gap and $b_k$ be the marker contribution. If the visit of $z$ to $y$ occurs at position $r$ of $z$, located in gap $q(r)$ of $y$, the home count is
+\[
+\mathbf1_{k=0}(7-|W_y|)+|D_k\cap W_y|+b_k+\mathbf1_{k=q(r)}.
+\]
+Check all four gaps, including positivity for the two internal ones. Apply the same rule in the opposite direction. Each visit to $x$ may occur in any position. The six bijections on each side give sets of admitted partitions, whose Cartesian product is certified by this traveler word.
+
+\subh{Checking every input}
+One implementation uses a $280$ by $280$ bit table per visitor pair. Another stores up to 64 visitor pairs as bits at each cell and clears a rectangle only for the pairs supporting all admitted mutual positions by the preceding formula. Both require coverage of the original witness. They continue until all cells are cleared or a candidate vector is abandoned.
+
+Use the vectors certified by the eight-team stage as candidates. When any fails, test additional vectors obtained by increasing a coordinate by one. For each affected graph repeat prefix coverage with the successful vectors. On the empty graph the vector of ones suffices, with $p_0=0$. The numbers on the next page record the completed coverage. The same prefix is independent of the division of the external labels and of the two actual rows. This proves Theorem 2.\cmark
+
+\topline{COUNTS AND AN OBSTRUCTION CRITERION}
+\hd{What the computation certifies}
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Count\\
+\midrule
+Admissible internal graphs up to isomorphism & 46,586\\
+Projected prefix tuples on representatives &187,574,975,000\\
+Projected prefix tuples after restoring graph labels &850,296,991,530,000\\
+Verified initial prefix boxes &217,695,250\\
+Visitor pairs up to interchange, summed over graphs &3,453,837\\
+Graphs rechecked at the eight-team step &8,787\\
+Verified additional prefix boxes for eight &70,371,571\\
+Graphs rechecked at the nine-team step &2,761\\
+Verified additional prefix boxes for nine &8,142,393\\
+Uncovered inputs in the claimed domains &0\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are graph, split or coverage counts. Boxes may overlap. They do not count distinct distance matrices. The source distribution regenerates the witnesses, checks the constraints and requires exhaustion of every relevant bit table. Stored totals and the short audit alone would be insufficient. No claim of independent external verification is made.
+
+\subh{Proposition 3 \quad A necessary first-departure condition}
+Freeze the prefix. Let $h_v$ be every team's current home count. Select its first remaining trip $Q_v$, with $Q_v=T_v$ for $v\in U$. Consider only the visits made by these first trips and only the upper home bounds before the first departures. This relaxation is feasible if and only if each nonempty $S\subseteq V$ contains some $v$ with
+\[
+ h_v+\bigl|\{i\in S:v\in Q_i\}\bigr|\le3.\tag{3}
+\]
+Indeed the last first departure among members of $S$ must meet this bound. Conversely, choose such a vertex as last, delete it and repeat on the remaining set. Additional trips of teams that have already departed can only increase the count for those still waiting. Thus a failure of (3) obstructs any full serial extension of the fixed prefix.\cmark
+
+\subh{Why the last step requires a separate argument}
+The next two examples have all rows of type $A$. Each has the same fixed prefix for three successful nine-team projections, with the marker chosen in turn from $7,8,9$. No serial extension of the prefix satisfies all ten histories. The first example fails (3) for every choice. The second passes (3) but forces two incompatible second departures.
+
+\topline{TWO EXPLICIT INSTANCES}
+\hd{Three projections of one prefix can all pass}
+Here $U=\{0,\ldots,6\}$ and $H=\{7,8,9\}$. Digits in one group list the three hosts. For $U$, the first two groups are in prefix departure order and the third is reserved. For $H$, number the groups from 0 to 2.
+\begin{center}
+\begin{tabular}{r@{\qquad}ccc@{\qquad}ccc}
+\toprule
+&\multicolumn{3}{c}{Example I}&\multicolumn{3}{c}{Example II}\\
+Team&0&1&2&0&1&2\\\midrule
+0&479&136&258&128&456&379\\
+1&238&046&579&347&069&258\\
+2&015&346&789&035&146&789\\
+3&259&014&678&079&246&158\\
+4&037&128&569&259&138&067\\
+5&013&268&479&167&034&289\\
+6&129&457&038&018&235&479\\\midrule
+7&045&126&389&013&456&289\\
+8&135&027&469&045&367&129\\
+9&345&026&178&124&367&058\\
+\bottomrule
+\end{tabular}
+\end{center}
+The respective prefix words are
+\[
+(6,0,1,2,3,2,4,3,0,1,4,5,6,5),\qquad(6,0,1,2,3,0,4,5,1,6,2,4,3,5).
+\]
+The home counts are $(2,2,2,2,1,0,1,3,3,3)$ and $(2,2,1,2,1,0,2,3,3,3)$. The supplied JSON files include the six successful projected suffixes.
+
+\subh{Checking (3) by hand}
+A code gives the first-trip indices of teams $7,8,9$, in that order. Read every set $S$ one digit at a time. In each cell the associated set violates (3) for all its members for every listed code.
+\begin{center}\small
+\begin{tabular}{@{}ll@{\quad}ll@{}}
+\toprule
+$S$ & Example I & $S$ & Example II\\\midrule
+789 &022 122 202 210 211 212 222&789&201 210 211 212 221\\
+2789&011 101 110 111 112 121&0789&002 012 022 102 202\\
+02789&001 010 012 021&679&101 111 121\\
+3789&200 201 220&189&020 120 220\\
+189&002 102&89&122 222\\
+36789&120 221&378&010 011\\
+13789&100&0378&000 001\\
+345789&000&4679&100 110\\
+346789&020&1789&021\\
+&&6789&112\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, in I with code 000 the members of $S=\{3,4,5,7,8,9\}$ give 2, 3 and 4 visits to $3,4,5$, and at least one to each of $7,8,9$. This proves the obstruction for that code. The table covers all 27 codes in I and all but 200 in II.
+
+\topline{SECOND DEPARTURES}
+\hd{The remaining choice in Example II}
+For code 200 the first trips are $F_7=7(289),F_8=8(045),F_9=9(124)$. The first-departure relaxation admits order $(9,8,7,0,4,6,2,5,1,3)$. Write $\prec$ for precedence in a putative extension. Only upper home bounds will be needed.
+
+\subh{Forced order of the reserved trips}
+All three members of $H$ are full. Thus $F_8,F_9\prec F_7$ and $F_7\prec T_2$, since $T_2$ visits all three. The two free places at 2 before its departure are used by $F_7,F_9$, so $T_2\prec T_1$. The sole place at 1 is used by $F_9$, giving $T_1\prec T_3$.
+
+Since $T_0$ visits 7, it follows $F_7$. Team 0's only place is used by $F_8$. Consequently $T_0\prec T_4$. The two places at 4 are used by $F_8,F_9$, so $T_4\prec T_6$. Team 6 has one place, used by $T_4$. The trips $7(456),8(367),9(367)$ must all follow $T_6$.
+
+\subh{A necessary second departure of team 7}
+Team 7 receives $T_0,T_2,T_4,T_6$ after $F_7$. Its trip $7(013)$ must follow $T_0,T_1$ because the free places at 0 and 1 are used. Both $T_0$ and $7(013)$ visit 3, which has only one place. Hence $T_3\prec7(013)$. If $7(013)$ also followed $T_6$, all four visits would precede team 7's second departure. Thus
+\[
+ T_2\prec T_1\prec T_3\prec7(013)\prec T_6 .
+\]
+
+\subh{Incompatible second departures of teams 8 and 9}
+Before $T_6$, team 8 receives $F_7,T_2,T_1,T_3$ after $F_8$. Only $P=8(129)$ can intervene, and it visits 1, so $T_1\prec P\prec T_3$. Team 9 receives $F_7,T_0,T_2,P$ after $F_9$ and before $T_6$. Only $Q=9(058)$ can intervene. Since $Q$ visits 0 we have $T_0\prec Q$. Thus $Q\prec P$, or all four arrivals precede $Q$. But now $F_7,T_2,T_1,Q$ all visit 8 between $F_8$ and $P$. This is impossible.\cmark
+
+\subh{Scope of both examples}
+An additional relaxed search on II excludes completion in 102 states. Changing the prefix order while preserving every trip and the reserved set permits full completion in both examples. The two schedules have 90 games each. On the unit metric every team needs nine moves to away venues and at least three returns. The schedules attain the total 120. These examples exclude automatic extension of a fixed prefix. The general ten-team existence problem remains open in this work.
+\end{document}
